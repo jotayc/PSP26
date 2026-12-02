@@ -12,7 +12,7 @@ public class Saludador implements Runnable {
     @Override
     public void run() {
         try {
-            Thread.sleep(segundos * 1000L);
+            Thread.sleep(segundos * 1000);
         } catch (InterruptedException e) {
             return;
         }

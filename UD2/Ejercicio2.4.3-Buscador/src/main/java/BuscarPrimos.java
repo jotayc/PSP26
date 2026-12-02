@@ -4,7 +4,7 @@
 public class BuscarPrimos {
 
     public static void main(String[] args) throws InterruptedException {
-        Thread buscador = new Thread(new Buscador(), "buscador");
+        Thread buscador = new Thread(new Buscador());
         buscador.start();
         Thread.sleep(2000);
         buscador.interrupt();   // le pide que pare; no lo mata

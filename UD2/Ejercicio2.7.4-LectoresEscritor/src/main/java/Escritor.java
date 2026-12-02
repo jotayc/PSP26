@@ -1,13 +1,10 @@
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardOpenOption;
-import java.time.LocalTime;
 import java.util.Random;
 
 /**
- * Actividad 7.4 · el escritor: añade una línea cinco veces.
+ * Actividad 7.4 · el escritor: añade un dato al fichero cinco veces.
  */
 public class Escritor implements Runnable {
 
@@ -28,16 +25,18 @@ public class Escritor implements Runnable {
                 control.empezarEscritura();
                 long espera = System.currentTimeMillis() - antes;
                 try {
-                    String linea = "dato " + i + " escrito a las " + LocalTime.now().withNano(0) + System.lineSeparator();
-                    Files.writeString(fichero, linea, StandardCharsets.UTF_8,
-                            StandardOpenOption.CREATE, StandardOpenOption.APPEND);
-                    System.out.println("ESCRITOR escribe el dato " + i + " tras esperar " + espera + " ms");
+                    System.out.println("ESCRITOR entra, tras esperar " + espera + " ms");
+                    // Se lee lo que había y se vuelve a escribir con el dato nuevo detrás.
+                    String contenido = Files.readString(fichero);
+                    Files.writeString(fichero, contenido + "dato" + i + " ");
+                    Thread.sleep(300);                      // escribir lleva un rato
+                    System.out.println("ESCRITOR sale");
                 } catch (IOException e) {
-                    System.err.println("El escritor no puede escribir: " + e.getMessage());
+                    System.out.println("El escritor no puede escribir: " + e);
                 } finally {
-                    control.terminarEscritura();
+                    control.terminarEscritura();            // pase lo que pase, se sale
                 }
-                Thread.sleep(1000 + azar.nextInt(2001));   // de 1 a 3 segundos
+                Thread.sleep(1000 + azar.nextInt(2001));    // de 1 a 3 segundos
             }
         } catch (InterruptedException e) {
             System.out.println("Escritor interrumpido: termino");

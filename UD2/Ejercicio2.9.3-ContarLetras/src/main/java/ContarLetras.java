@@ -33,7 +33,7 @@ public class ContarLetras {
                 public void run() {
                     for (char letra : texto.toCharArray()) {
                         if (letra != ' ') {
-                            // Crea el contador de la letra si aún no tiene, y le suma 1
+                            // Pone un contador a cero si la letra aún no tiene, y le suma 1
                             veces.putIfAbsent(letra, new AtomicInteger(0));
                             veces.get(letra).incrementAndGet();
                         }
@@ -46,11 +46,17 @@ public class ContarLetras {
 
         long esperadas = 0;
         for (String texto : textos) {
-            esperadas += texto.replace(" ", "").length();
+            for (char letra : texto.toCharArray()) {
+                if (letra != ' ') {
+                    esperadas++;
+                }
+            }
         }
         long contadas = 0;
-        for (AtomicInteger contador : veces.values()) {
-            contadas += contador.get();
+        for (char letra = 'a'; letra <= 'z'; letra++) {
+            if (veces.get(letra) != null) {
+                contadas += veces.get(letra).get();
+            }
         }
         System.out.println((normal ? "HashMap" : "ConcurrentHashMap") + ": " + new TreeMap<>(veces));
         System.out.println("Letras contadas: " + contadas + "   letras en los textos: " + esperadas

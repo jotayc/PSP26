@@ -8,7 +8,11 @@
 public class CuatroHilos {
 
     public static void main(String[] args) throws InterruptedException {
-        int vueltas = args.length > 0 ? Integer.parseInt(args[0]) : 5000;
+        int pedidas = 5000;                          // incrementos de cada hilo
+        if (args.length > 0) {
+            pedidas = Integer.parseInt(args[0]);
+        }
+        final int vueltas = pedidas;                 // final: la usa la clase anónima
         Contador contador = new Contador();          // UN objeto para los cuatro
 
         Runnable tarea = new Runnable() {

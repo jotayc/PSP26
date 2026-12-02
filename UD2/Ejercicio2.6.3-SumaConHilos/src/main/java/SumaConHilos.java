@@ -7,17 +7,20 @@
 public class SumaConHilos {
 
     public static void main(String[] args) throws InterruptedException {
-        long n = Long.parseLong(args[0]);          // N del enunciado: hasta dónde se suma
+        long limite = Long.parseLong(args[0]);     // N del enunciado: hasta dónde se suma
         int numHilos = Integer.parseInt(args[1]);  // K del enunciado
 
         long inicio = System.currentTimeMillis();
         Tramo[] tramos = new Tramo[numHilos];
         Thread[] hilos = new Thread[numHilos];
-        long trozo = n / numHilos;
+        long trozo = limite / numHilos;
         for (int i = 0; i < numHilos; i++) {
             long desde = i * trozo + 1;
-            // El último llega hasta n: si n no se divide exacto entre numHilos, el resto va con él.
-            long hasta = (i == numHilos - 1) ? n : (i + 1) * trozo;
+            // El último llega hasta limite: si la división no es exacta, el resto va con él.
+            long hasta = (i + 1) * trozo;
+            if (i == numHilos - 1) {
+                hasta = limite;
+            }
             tramos[i] = new Tramo(desde, hasta);
             hilos[i] = new Thread(tramos[i]);
             hilos[i].start();
@@ -29,8 +32,13 @@ public class SumaConHilos {
         }
         long ms = System.currentTimeMillis() - inicio;
 
-        long formula = n * (n + 1) / 2;   // long: con n tan grande no cabe en un int
+        long formula = limite * (limite + 1) / 2;   // long: un resultado tan grande no cabe en un int
         System.out.println("Suma con " + numHilos + " hilos: " + total + " en " + ms + " ms");
-        System.out.println("Fórmula:            " + formula + (total == formula ? "  (coinciden)" : "  (NO coinciden)"));
+        System.out.println("Fórmula:            " + formula);
+        if (total == formula) {
+            System.out.println("Coinciden");
+        } else {
+            System.out.println("NO coinciden");
+        }
     }
 }

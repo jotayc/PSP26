@@ -16,4 +16,4 @@ mvn compile
 java -cp target/classes LectoresEscritor
 ```
 
-El fichero `compartido.txt` se crea en la carpeta del proyecto al ejecutarlo. Cada lector lee cuatro veces y el escritor escribe cinco, para que el programa termine solo.
+El fichero `compartido.txt` se crea en la carpeta del proyecto al ejecutarlo. Cada lector lee cuatro veces y el escritor escribe cinco, para que el programa termine solo. Hay cinco lectores; para probar con otra cantidad, pásala como argumento: `java -cp target/classes LectoresEscritor 20`.

@@ -1,23 +1,23 @@
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
- * Actividad 7.4 · el principal: un escritor y cinco lectores.
- *
- * Fíjate en lo que tarda el escritor en entrar ("tras esperar ... ms"): con cinco
- * lectores que se van relevando, a veces tiene que esperar varios segundos.
+ * Actividad 7.4 · el principal.
  */
 public class LectoresEscritor {
 
     public static void main(String[] args) throws InterruptedException, IOException {
         Path fichero = Path.of("compartido.txt");
-        Files.writeString(fichero, "", StandardCharsets.UTF_8);   // empezar con el fichero vacío
+        Files.writeString(fichero, "");                     // empezar con el fichero vacío
         Control control = new Control();
 
+        int cuantosLectores = 5;
+        if (args.length > 0) {
+            cuantosLectores = Integer.parseInt(args[0]);    // para probar con más lectores
+        }
         Thread escritor = new Thread(new Escritor(control, fichero), "escritor");
-        Thread[] lectores = new Thread[5];
+        Thread[] lectores = new Thread[cuantosLectores];
         escritor.start();
         for (int i = 0; i < lectores.length; i++) {
             lectores[i] = new Thread(new Lector(control, fichero), "lector " + (i + 1));

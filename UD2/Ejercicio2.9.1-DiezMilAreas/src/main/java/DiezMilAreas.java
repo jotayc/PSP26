@@ -11,32 +11,32 @@ import java.util.concurrent.TimeUnit;
  */
 public class DiezMilAreas {
 
-    static final int N = 10_000;
+    static final int TRIANGULOS = 10_000;
 
     public static void main(String[] args) throws InterruptedException {
         // Forma 1: un hilo por triángulo.
-        long t0 = System.currentTimeMillis();
-        Thread[] hilos = new Thread[N];
-        for (int i = 0; i < N; i++) {
+        long inicioHilos = System.currentTimeMillis();
+        Thread[] hilos = new Thread[TRIANGULOS];
+        for (int i = 0; i < TRIANGULOS; i++) {
             hilos[i] = new Thread(new AreaTarea());
             hilos[i].start();
         }
         for (Thread hilo : hilos) {
             hilo.join();
         }
-        long ms1 = System.currentTimeMillis() - t0;
+        long msHilos = System.currentTimeMillis() - inicioHilos;
 
         // Forma 2: un pool de 4 hilos.
-        long t1 = System.currentTimeMillis();
+        long inicioPool = System.currentTimeMillis();
         ExecutorService pool = Executors.newFixedThreadPool(4);
-        for (int i = 0; i < N; i++) {
+        for (int i = 0; i < TRIANGULOS; i++) {
             pool.execute(new AreaTarea());
         }
         pool.shutdown();                                // sin esto, el programa no terminaría
         pool.awaitTermination(1, TimeUnit.MINUTES);
-        long ms2 = System.currentTimeMillis() - t1;
+        long msPool = System.currentTimeMillis() - inicioPool;
 
-        System.out.println("Un hilo por tarea: " + ms1 + " ms (" + N + " hilos creados)");
-        System.out.println("Pool de 4 hilos:   " + ms2 + " ms (4 hilos creados)");
+        System.out.println("Un hilo por tarea: " + msHilos + " ms (" + TRIANGULOS + " hilos creados)");
+        System.out.println("Pool de 4 hilos:   " + msPool + " ms (4 hilos creados)");
     }
 }

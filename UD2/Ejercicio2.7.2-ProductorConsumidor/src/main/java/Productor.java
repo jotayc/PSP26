@@ -18,8 +18,7 @@ public class Productor implements Runnable {
     public void run() {
         Random azar = new Random();
         try {
-            for (int i = 0; i < cuantos; i++) {
-                char letra = (char) ('A' + i);
+            for (char letra = 'A'; letra < 'A' + cuantos; letra++) {
                 buffer.poner(letra);
                 System.out.println("Productor pone " + letra);
                 Thread.sleep(azar.nextInt(pausaMax + 1));

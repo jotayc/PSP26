@@ -15,10 +15,14 @@ public class Control {
     public synchronized void empezarLectura() throws InterruptedException {
         esperandoLeer++;
         // Un lector solo espera si el escritor está dentro.
-        while (escribiendo) {
-            wait();
+        try {
+            while (escribiendo) {
+                wait();
+            }
+        } finally {
+            esperandoLeer--;          // también si interrumpen la espera
+            notifyAll();              // el escritor puede estar pendiente de este número
         }
-        esperandoLeer--;
         leyendo++;
     }
 

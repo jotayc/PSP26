@@ -48,7 +48,7 @@ public class Comparar {
     /** Lanza HILOS hilos que hacen VUELTAS veces el incremento y devuelve los ms que tardan. */
     static long medir(Runnable incremento) throws InterruptedException {
         Thread[] hilos = new Thread[HILOS];
-        long t0 = System.nanoTime();
+        long inicio = System.currentTimeMillis();
         for (int i = 0; i < HILOS; i++) {
             hilos[i] = new Thread(new Runnable() {
                 @Override
@@ -63,6 +63,6 @@ public class Comparar {
         for (Thread hilo : hilos) {
             hilo.join();
         }
-        return (System.nanoTime() - t0) / 1_000_000;
+        return System.currentTimeMillis() - inicio;
     }
 }
